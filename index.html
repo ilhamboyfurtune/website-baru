@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBFWorks.id - Pizza & Burger Premium</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍕</text></svg>">
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader">
+            <div class="pizza-loader">
+                <div class="slice"></div>
+                <div class="slice"></div>
+                <div class="slice"></div>
+            </div>
+            <p>Memuat IBFWorks.id...</p>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="#home" class="logo-link">
+                    <span class="logo-text">IBFWorks</span>
+                    <span class="logo-dot">.</span>
+                    <span class="logo-domain">id</span>
+                </a>
+            </div>
+
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">Tentang</a>
+                <a href="#products" class="nav-link">Menu</a>
+                <a href="#testimonials" class="nav-link">Testimoni</a>
+                <a href="#contact" class="nav-link">Kontak</a>
+            </div>
+
+            <div class="nav-actions">
+                <div class="cart-icon-container" id="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <a href="#" class="order-btn" id="order-whatsapp">
+                    <span>Pesan Sekarang</span>
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <div class="mobile-toggle" id="mobile-menu-button">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-backdrop" id="cart-backdrop"></div>
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>
+                    <i class="fas fa-shopping-cart"></i>
+                    Keranjang Belanja
+                    <span class="item-count-badge" id="cart-count-badge">0</span>
+                </h3>
+                <div class="cart-header-actions">
+                    <button id="clear-cart" class="clear-cart-btn" title="Kosongkan Keranjang">
+                        <i class="fas fa-trash-alt"></i>
+                        <span class="action-text">Kosongkan</span>
+                    </button>
+                    <button id="close-cart" class="close-btn" aria-label="Tutup keranjang">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="cart-body" id="cart-items">
+                <div class="empty-cart" id="empty-cart-message">
+                    <i class="fas fa-shopping-basket"></i>
+                    <h4>Keranjang Masih Kosong</h4>
+                    <p>Tambahkan produk favorit Anda untuk memulai</p>
+                    <a href="#products" class="btn-primary" onclick="closeCart()">
+                        <span>Lihat Menu</span>
+                        <i class="fas fa-utensils"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="cart-footer">
+                <div class="cart-summary" id="cart-summary"></div>
+
+                <div class="cart-total">
+                    <span>Total Pembayaran:</span>
+                    <span id="cart-total">Rp 0</span>
+                </div>
+
+                <button id="checkout-button" class="checkout-btn" disabled>
+                    <i class="fab fa-whatsapp"></i>
+                    <span class="checkout-text">Checkout via WhatsApp</span>
+                    <span class="checkout-mobile">Checkout</span>
+                </button>
+
+                <p class="cart-note">
+                    <small>
+                        <i class="fas fa-info-circle"></i>
+                        Gratis ongkir untuk order > Rp 100.000
+                    </small>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title animate-fade-up">
+                    <span class="highlight">IBFWorks.id</span>
+                    <span>Pizza & Burger Premium</span>
+                </h1>
+                <p class="hero-subtitle animate-fade-up" data-delay="0.2s">
+                    Nikmati kelezatan autentik dengan bahan-bahan pilihan terbaik.
+                    Setiap gigitan adalah pengalaman kuliner yang tak terlupakan.
+                </p>
+                <div class="hero-actions animate-fade-up" data-delay="0.4s">
+                    <a href="#products" class="btn-primary">
+                        <span>Lihat Menu</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                    <a href="#about" class="btn-secondary">
+                        <span>Tentang Kami</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual animate-fade-left" data-delay="0.6s">
+                <div class="floating-pizza">
+                    <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+                        alt="Pizza Premium">
+                </div>
+                <div class="floating-burger">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+                        alt="Burger Premium">
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header animate-fade-up">
+                <h2 class="section-title">Mengapa Memilih IBFWorks.id?</h2>
+                <p class="section-subtitle">Kami menghadirkan pengalaman kuliner terbaik dengan standar kualitas
+                    tertinggi</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card animate-fade-up" data-delay="0.1s">
+                    <div class="about-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Bahan Segar</h3>
+                    <p>Kami menggunakan bahan-bahan segar pilihan untuk memastikan cita rasa terbaik dalam setiap
+                        hidangan.</p>
+                </div>
+                <div class="about-card animate-fade-up" data-delay="0.2s">
+                    <div class="about-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Pelayanan Cepat</h3>
+                    <p>Pesanan Anda akan disiapkan dengan cepat tanpa mengorbankan kualitas dan cita rasa.</p>
+                </div>
+                <div class="about-card animate-fade-up" data-delay="0.3s">
+                    <div class="about-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Kualitas Premium</h3>
+                    <p>Setiap hidangan dibuat dengan resep rahasia dan teknik memasak yang telah teruji.</p>
+                </div>
+                <div class="about-card animate-fade-up" data-delay="0.4s">
+                    <div class="about-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Gratis Ongkir</h3>
+                    <p>Nikmati gratis ongkos kirim untuk pemesanan di atas Rp 100.000 di area Kota Bandung.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <div class="section-header animate-fade-up">
+                <h2 class="section-title">Menu Andalan Kami</h2>
+                <p class="section-subtitle">Temukan berbagai pilihan hidangan lezat yang siap memanjakan lidah Anda</p>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="category-tabs animate-fade-up" data-delay="0.1s">
+                <button class="category-btn active" data-category="all">Semua Menu</button>
+                <button class="category-btn" data-category="burger">Burger</button>
+                <button class="category-btn" data-category="pizza">Pizza</button>
+                <button class="category-btn" data-category="sides">Sides</button>
+                <button class="category-btn" data-category="drinks">Minuman</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header animate-fade-up">
+                <h2 class="section-title">Apa Kata Pelanggan Kami</h2>
+                <p class="section-subtitle">Testimoni dari pelanggan yang telah merasakan kelezatan IBFWorks.id</p>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card animate-fade-up" data-delay="0.1s">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <span>AS</span>
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Andi Susanto</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "Burger di IBFWorks.id benar-benar juara! Dagingnya juicy dan rotinya lembut.
+                        Pelayanannya juga cepat dan ramah. Sudah jadi langganan tetap saya!"
+                    </p>
+                </div>
+                <div class="testimonial-card animate-fade-up" data-delay="0.2s">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <span>RM</span>
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Rina Maulida</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "Pizza dengan topping melimpah dan adonan yang pas. Keluarga saya sangat menyukainya.
+                        Sekarang setiap akhir pekan pasti pesan dari sini."
+                    </p>
+                </div>
+                <div class="testimonial-card animate-fade-up" data-delay="0.3s">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <span>BP</span>
+                        </div>
+                        <div class="testimonial-info">
+                            <h4>Budi Pratama</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "Kentang gorengnya renyah di luar lembut di dalam, saus kejunya juga enak banget.
+                        Minumannya segar dan harganya terjangkau. Recommended!"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header animate-fade-up">
+                <h2 class="section-title">Hubungi Kami</h2>
+                <p class="section-subtitle">Kami siap melayani pesanan dan pertanyaan Anda</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info animate-fade-up" data-delay="0.1s">
+                    <h3>Informasi Kontak</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Alamat</h4>
+                            <p>Jl. Ahmad Yani No. 12, Kota Bandung</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Telepon/WhatsApp</h4>
+                            <p>+62 813 8572 7874</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>ibfworks.id@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Jam Buka</h4>
+                            <p>Setiap Hari: 10:00 - 22:00</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <h4>Follow Kami</h4>
+                        <div class="social-icons">
+                            <a href="https://www.linkedin.com/in/ilham-boy-furtune-b2a53a387" target="_blank"><i
+                                    class="fab fa-linkedin-in"></i></a>
+                            <a href="https://www.instagram.com/ilhmboyfrtne" target="_blank"><i
+                                    class="fab fa-instagram"></i></a>
+                            <a href="https://x.com/Ibyyzzzz" target="_blank"><i class="fab fa-twitter"></i></a>
+                            <a href="https://www.youtube.com/@ilhmboyfrtne" target="_blank"><i
+                                    class="fab fa-youtube"></i></a>
+                            <a href="https://www.facebook.com/share/1BS1AAexBu/" target="_blank"><i
+                                    class="fab fa-facebook-f"></i></a>
+                            <a href="https://github.com/ilhamboyfurtune" target="_blank"><i
+                                    class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-container animate-fade-up" data-delay="0.2s">
+                    <h3>Kirim Pesan</h3>
+                    <form id="contact-form" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Nama</label>
+                            <input type="text" id="name" placeholder="Nama Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="Email Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Pesan</label>
+                            <textarea id="message" rows="4" placeholder="Tulis pesan Anda di sini..."
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <span>Kirim Pesan</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>IBFWorks.id</h3>
+                    <p>Menyajikan pizza, burger, dan hidangan lezat lainnya dengan kualitas premium untuk kepuasan
+                        pelanggan.</p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/ilhmboyfrtne" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/ilham-boy-furtune-b2a53a387" target="_blank"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a href="https://x.com/Ibyyzzzz" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.youtube.com/@ilhmboyfrtne" target="_blank"><i
+                                class="fab fa-youtube"></i></a>
+                        <a href="https://www.facebook.com/share/1BS1AAexBu/" target="_blank"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://github.com/ilhamboyfurtune" target="_blank"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Link Cepat</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">Tentang</a></li>
+                        <li><a href="#products">Menu</a></li>
+                        <li><a href="#testimonials">Testimoni</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Kontak Kami</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Ahmad Yani No. 12, Kota Bandung</li>
+                        <li><i class="fas fa-phone"></i> +62 813 8572 7874</li>
+                        <li><i class="fas fa-envelope"></i> ibfworks.id@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Jam Buka</h3>
+                    <p>Setiap Hari: 10:00 - 22:00</p>
+                    <div class="payment-methods">
+                        <h4>Metode Pembayaran</h4>
+                        <div class="payment-icons">
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                            <i class="fab fa-cc-paypal"></i>
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 IBFWorks.id. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
